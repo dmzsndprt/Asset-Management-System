@@ -1,0 +1,445 @@
+#modalAset {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+  }
+
+  .modal-content {
+    max-width: 600px;
+    margin: 100px auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .modal-content h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 20px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  form input[type="text"],
+  form input[type="file"] {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  form button {
+    padding: 10px 14px;
+    font-size: 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  form button[type="submit"] {
+    background-color: #007bff;
+    color: white;
+  }
+
+  form button[type="submit"]:hover {
+    background-color: #007bff;
+  }
+
+  form button[type="button"] {
+    background-color: #e0e0e0;
+    color: black;
+  }
+
+  form button[type="button"]:hover {
+    background-color: #ccc;
+  }
+
+  hr {
+    margin: 24px 0;
+  }
+
+/* ANIMASI MODAL */
+/* Style dasar untuk modal */
+.modal {
+  display: none;
+  visibility: hidden;
+  opacity: 0;
+  position: fixed; /* ganti ke fixed biar full screen */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3); /* semi-transparan gelap */
+  backdrop-filter: blur(5px); /* efek blur */
+  -webkit-backdrop-filter: blur(5px); /* Safari support */
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Animasi ketika modal dibuka */
+.modal.show {
+    display: block; /* Modal muncul */
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, -50%);
+}
+
+/* Latar belakang modal */
+.fade-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9998; /* Pastikan ini lebih rendah dari modal */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* Konten modal */
+.fade-modal .modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+  width: 600px;
+  opacity: 0; /* Mulai dengan konten yang tersembunyi */
+  transform: translate(-50%, -60%); /* Posisi awal sedikit lebih tinggi */
+  transition: opacity 0.3s ease, transform 0.3s ease; /* Animasi hanya konten */
+}
+  .fade-modal.show {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+
+  .fade-modal.show .modal-content {
+    opacity: 1; /* Konten modal tampil */
+    transform: translate(-50%, -50%); /* Konten modal turun ke posisi normal */
+  }
+
+/* Animasi zoom saat modal muncul */
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Modal background dengan blur */
+.signature-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px); /* ✅ Blur latar belakang */
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+/* Tampilkan modal */
+.signature-modal.show {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Animasi zoom saat muncul */
+.signature-modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  width: 600px;
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Saat modal ditampilkan, animasikan kontennya juga */
+.signature-modal.show .signature-modal-content {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+/* Container untuk tanda tangan */
+/* Kontainer tanda tangan */
+.signature-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  text-align: center;
+}
+
+/* Box tanda tangan */
+.signature-box {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: #f9f9f9;
+}
+
+/* Fix ukuran canvas & pastikan kursor sesuai */
+.signature-pad {
+  border: 1px solid #000;
+  width: 100%;
+  height: 150px;
+  border-radius: 10px;
+  background: #fff;
+  touch-action: none; /* penting untuk touchscreen */
+}
+
+/* Footer modal dengan tombol */
+.signature-modal-footer {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.signature-modal-footer button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 14px;
+  margin: 0 10px;
+}
+
+.signature-modal-footer button:hover {
+  opacity: 0.8;
+}
+
+.signature-modal-footer button:first-child {
+  background-color: #007bff;
+  color: white;
+}
+
+.signature-modal-footer button:last-child {
+  background-color: #dc3545;
+  color: white;
+}
+
+
+  tr.overdue {
+    background-color: #ffcdd1; /* Background merah muda */
+    color: #fd0820; /* Warna teks merah */
+}
+.summary-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 12px;
+  justify-content: center;
+  margin-top: 16px;
+  padding: 0 10px;
+}
+
+.summary-box {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  padding: 12px;
+  text-align: center;
+}
+
+.summary-icon {
+  color: #4a90e2;
+  width: 20px;
+  height: 20px;
+  margin-bottom: 4px;
+}
+
+.summary-label {
+  font-size: 12px;
+  color: #444;
+}
+
+.summary-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* Responsive: Mobile < 500px */
+@media (max-width: 500px) {
+  .summary-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .summary-box {
+    padding: 10px;
+  }
+
+  .summary-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .summary-label {
+    font-size: 11px;
+  }
+
+  .summary-value {
+    font-size: 14px;
+  }
+}
+
+/*Buat Login  */
+/* Modal wrapper */
+/* Modal wrapper */
+#loginModal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+  backdrop-filter: blur(2px);
+}
+/* Modal wrapper */
+#loginModal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+  backdrop-filter: blur(2px);
+}
+
+/* Modal content */
+/* Modal wrapper */
+#loginModal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+  backdrop-filter: blur(2px);
+}
+
+/* Modal content */
+#loginModal .modal-content {
+  background: #fff;
+  padding: 25px 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 350px;
+  margin: 10% auto;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  box-sizing: border-box;
+}
+
+#loginModal h3 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  color: #333;
+}
+
+/* Input fields */
+#loginModal input[type="text"],
+#loginModal input[type="password"] {
+  width: 100%;
+  padding: 10px 14px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border 0.2s ease;
+}
+
+#loginModal input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* Buttons */
+#loginModal button {
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  border-radius: 8px;
+  background-color: #007bff;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: background 0.2s ease;
+}
+
+#loginModal button:hover {
+  background-color: #005fc4;
+}
+
+#loginModal button:last-child {
+  background-color: #e5e5e5;
+  color: #333;
+}
+
+#loginModal button:last-child:hover {
+  background-color: #ccc;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 12px 12px 44px; /* space buat icon */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.input-icon.right {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  width: 20px;
+  height: 20px;
+}
+
+/* Button icon style */
+button .btn-icon {
+  vertical-align: middle;
+  margin-right: 6px;
+  width: 18px;
+  height: 18px;
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Asset Management System</title>
+        <link rel="icon" href="icon.png" type="image/x-icon">
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="/vendor/sweetalert2.min.css">
+        <script src="https://unpkg.com/lucide@latest"></script>
+    </head>
+    <style>
+  /* Mengatur ukuran font untuk title dan content di SweetAlert */
+  /* SweetAlert Custom Style */
+  .swal-popup {
+      font-size: 16px;
+      text-align: center;
+  }
+  
+  .swal-title {
+      font-size: 18px;
+      font-weight: bold;
+  }
+  
+  .swal-text {
+      font-size: 14px;
+      padding: 15px;
+      color: #333; /* Atur warna teks */
+      line-height: 1.5; /* Atur jarak antar baris */
+  }
+  
+  .btn-confirm-custom {
+      background-color: #007bff !important; /* Biru*/
+      color: white !important;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-weight: bold;
+  }
+  
+  .btn-cancel-custom {
+      background-color: #dc3545 !important; /* merah */
+      color: white !important;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-weight: bold;
+  }
+</style>
+<body>
+    <div class="header">
+    <a href="index.html">
+    <img src="logo.png" alt="Logo Aset Management System" class="logo"></a>
+    <div class="search-container">
+    <div class="nav-buttons">
+        <div class="header-icons">
+        <button onclick="window.location.href='index.html'" title="Home">
+            <i data-lucide="home"></i>
+            <span>Home</span>
+          </button>
+          <button id="logoutBtn" title="Logout">
+            <i data-lucide="log-out"></i>
+            <span>Logout</span>
+    </div></div></div></div>    
+    <script>
+        lucide.createIcons();
+    </script>
+    
+    <div class="content">
+        <h2>History Stock Opname</h2>
+        <div class="filter-download-container">
+            <div class="filter">
+                <label for="filterBulan">Filter Bulan:</label>
+                <select id="filterBulan" onchange="loadStockOpnameHistory()">
+                    <option value="all">Semua Data</option>
+                    <option value="01">Januari</option>
+                    <option value="02">Februari</option>
+                    <option value="03">Maret</option>
+                    <option value="04">April</option>
+                    <option value="05">Mei</option>
+                    <option value="06">Juni</option>
+                    <option value="07">Juli</option>
+                    <option value="08">Agustus</option>
+                    <option value="09">September</option>
+                    <option value="10">Oktober</option>
+                    <option value="11">November</option>
+                    <option value="12">Desember</option>
+                </select>
+            </div>
+
+        <div class="table-wrapper">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Kategori</th>
+                        <th>Kode Aset</th>
+                        <th>Nama Aset</th>
+                        <th>Pemegang</th>
+                        <th>Tanggal Pinjam</th>
+                        <th>Status Awal</th>
+                        <th>Status Akhir</th>
+                        <th>Keterangan</th>
+                        <th>Tanggal Stock Opname</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="historyOpname"></tbody>
+            </table>
+        </div>
+    </div>  
+            <div class="download">
+                <label for="bulanFilter">Download Data:</label>
+                <select id="bulanFilter">
+                    <option value="all">Semua Data</option>
+                    <option value="01">Januari</option>
+                    <option value="02">Februari</option>
+                    <option value="03">Maret</option>
+                    <option value="04">April</option>
+                    <option value="05">Mei</option>
+                    <option value="06">Juni</option>
+                    <option value="07">Juli</option>
+                    <option value="08">Agustus</option>
+                    <option value="09">September</option>
+                    <option value="10">Oktober</option>
+                    <option value="11">November</option>
+                    <option value="12">Desember</option>
+                </select>
+                <button onclick="downloadStockOpnamePDF()">Download PDF</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+//cek Login 
+document.addEventListener("DOMContentLoaded", function () {
+if (localStorage.getItem("isLoggedIn") !== "true") {
+alert("Anda harus login terlebih dahulu!");
+window.location.href = "dashboard.html"; // Redirect ke halaman guest
+}
+});
+//Cek Logout
+document.getElementById("logoutBtn").addEventListener("click", function () {
+localStorage.removeItem("isLoggedIn"); // Hapus status login
+window.location.href = "dashboard.html"; // Kembali ke halaman awal
+});</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+<script src="/vendor/sweetalert2.js"></script>    
+<script src="history_so.js"></script>
+<footer>
+<p>&copy; 2025 Aset Management System | dmzsndprt</p>
+<p>Versi 1.0.0</p>
+</footer>
+</body>
+</html>

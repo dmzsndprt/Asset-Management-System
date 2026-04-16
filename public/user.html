@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Guest - Asset Management System</title>
+        <link rel="icon" href="icon.png" type="image/x-icon">
+        <link rel="stylesheet" href="styles2.css">
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    
+<body>
+    <div class="header">
+        <a href="user.html">
+          <img src="logo.png" alt="Logo Aset Management System" class="logo">
+        </a>
+      
+        <div class="search-container">
+          <div class="nav-buttons">
+            <input type="text" id="search" placeholder="Cari aset...">
+      
+            <div class="header-icons">
+              <button onclick="window.location.href='dashboard.html'" title="Dashboard">
+                <i data-lucide="layout-dashboard" class="nav-icon"></i>
+                <span>Dashboard</span>
+              </button>
+      
+              <button id="lgn" onclick="openLoginModal()" title="Login">
+                <i data-lucide="log-in" class="nav-icon"></i>
+                <span>Login</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <div class="content">
+    <h2>Daftar Aset/Inventaris HCD</h2>
+        <div class="table-wrapper">
+            <div class="table-container">   
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>ID Transaksi</th>
+                <th>Kategori</th>
+                <th>Nama Aset</th>
+                <th>Kode Aset</th>
+                <th>Pemegang</th>
+                <th>Status</th>
+                <th>Keterangan</th>
+                <th>Tanggal Pinjam</th>
+                <th>Tanda Tangan</th>
+            </tr>
+        </thead>
+        <tbody id="asetList"></tbody>
+    </table>
+</div>
+</div></div>
+<!-- Modal Login -->
+<div id="loginModal">
+    <div class="modal-content">
+      <h3>Login Admin</h3>
+
+      <div class="input-group">
+        <input type="text" id="username" placeholder="Username" required>
+        <i data-lucide="user" class="input-icon right"></i>
+      </div>
+      
+      <div class="input-group">
+        <input type="password" id="password" placeholder="Password" required>
+        <i data-lucide="lock" class="input-icon right"></i>
+      </div>      
+      
+      <button onclick="login()">Login</button>
+      <button onclick="closeLoginModal()">Batal</button>
+    </div>
+  </div>
+  
+<script src="login.js"></script>
+<script>
+// Panggil fungsi saat halaman dimuat
+document.addEventListener("DOMContentLoaded", loadAset);
+function loadAset() {
+    fetch("http://asm-hcd.tail18f09f.ts.net:3000/api/aset")
+        .then(response => response.json())
+        .then(data => {
+            const asetList = document.getElementById("asetList");
+            asetList.innerHTML = ""; // Bersihkan tabel sebelum menambahkan data baru
+            data.forEach((aset, index) => {
+                asetList.innerHTML += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${aset.transaksi_id || "-"}</td>
+                        <td>${aset.keterangan || ""}</td>
+                        <td>${aset.nama}</td>
+                        <td>${aset.kode}</td>
+                        <td>${aset.pemegang || ""}</td>
+                        <td>${aset.status}</td>
+                        <td>${aset.keterangan_status || "-"}</td>
+                        <td>${aset.tanggal_pinjam || "-"}</td>
+                        <td>
+                        ${aset.tanda_tangan ? `<img src="${aset.tanda_tangan}" width=100>` : "-"}</td>                  
+                    </tr>
+                `;
+            });
+        })
+        .catch(error => console.error("Gagal mengambil data aset:", error));
+}
+
+// Modal Login
+function openLoginModal() {
+    document.getElementById("loginModal").style.display = "block";
+}
+
+function closeLoginModal() {
+    document.getElementById("loginModal").style.display = "none";
+}
+
+function checkAuth() {
+    if (!localStorage.getItem("isLoggedIn")) {
+        window.location.href = "user.html"; // Jika tidak login, kembali ke halaman user
+    }
+}
+
+// Panggil checkAuth di index.html agar hanya admin yang bisa mengaksesnya
+if (window.location.pathname.includes("index.html")) {
+    checkAuth();
+}
+
+</script>
+    <script>
+document.getElementById("search").addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault(); // Mencegah submit form jika ada
+        cariAset(); // Panggil fungsi pencarian
+    }
+});
+function cariAset() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let rows = document.querySelectorAll("#asetList tr");
+
+    rows.forEach(row => {
+        let rowText = Array.from(row.cells).map(cell => cell.innerText.toLowerCase()).join(" ");
+        row.style.display = rowText.includes(input) ? "" : "none";
+    });
+}
+    </script>
+<script>
+    lucide.createIcons();
+    </script>
+<footer>Dmzsndprt 2025</footer>
+</body>
+</html>

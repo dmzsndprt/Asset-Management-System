@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Management System</title>
+    <link rel="icon" href="icon.png" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="/vendor/sweetalert2.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<style>
+/* Mengatur ukuran font untuk title dan content di SweetAlert */
+.swal-title {
+    font-size: 16px;  /* Atur ukuran font sesuai yang diinginkan */
+}
+
+.swal-content {
+    font-size: 14px;  /* Atur ukuran font content agar pas */
+}
+</style>
+<body>
+<div class="header">
+    <a href="index.html">
+        <img src="logo.png" alt="Logo Aset Management System" class="logo">
+      </a>
+      <div class="search-container">
+        <h5>Filter Bulan :</h5>
+        <div class="nav-buttons header-icons">
+          <input type="month" id="filterMonth">
+          <button onclick="window.location.href='index.html'" title="Home">
+            <i data-lucide="home"></i>
+            <span>Home</span>
+          </button>
+          <button id="logoutBtn" title="Logout">
+            <i data-lucide="log-out"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div></div>        
+<script>
+lucide.createIcons();
+</script>
+<div class="content">
+<h2>History Peminjaman</h2> 
+<div class="table-wrapper">
+<div class="table-container">
+<table>
+<thead>
+    <tr>
+        <th>No</th>
+        <th>ID Transaksi</th>
+        <th>Peminjam - Inisial</th>
+        <th>Event/Kegiatan</th>
+        <th>Aset Dipinjam - Status</th>
+        <th>Tanggal Peminjaman</th>
+        <th>Tanggal Pengembalian</th>
+        <th>TTD Peminjam</th>
+        <th>Returned By - Inisial</th>
+        <th>TTD Pengembalian</th>
+        <th>PIC</th>
+        <th>TTD PIC</th>
+        <th>Aksi</th>
+    </tr>
+</thead>
+<tbody id="historyTable"></tbody>
+</table></div></div>
+
+<div class="filter-download-container">
+<button onclick="downloadHistoryPDF('all')">Download Semua Data</button>
+<button onclick="downloadHistoryPDF('month')">Download Per Bulan</button>
+<input type="month" id="monthFilter">
+</div></div>
+<script src="history.js"></script>
+<script src="/vendor/sweetalert2.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+<footer>
+<p>&copy; 2025 Aset Management System | dmzsndprt</p>
+<p>Versi 1.0.0</p>
+</footer>
+
+</body>
+</html>

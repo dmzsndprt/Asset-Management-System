@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Guest - Asset Management System</title>
+        <link rel="icon" href="icon.png" type="image/x-icon">
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="styles2.css">
+        <script src="https://unpkg.com/lucide@latest"></script>
+    </head>
+<body>
+    <div class="header">
+        <a href="user.html">
+          <img src="logo.png" alt="Logo Aset Management System" class="logo">
+        </a>
+      
+        <div class="search-container">
+          <div class="nav-buttons">
+            <div class="header-icons">
+              <button onclick="window.location.href='user.html'" title="List Detail">
+                <i data-lucide="list" class="nav-icon"></i>
+                <span>List Detail</span>
+              </button>
+      
+              <button id="lgn" onclick="openLoginModal()" title="Login">
+                <i data-lucide="log-in" class="nav-icon"></i>
+                <span>Login</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Summary BOX -->
+    <div class="content">
+      <h2>Daftar Aset/Inventaris HCD</h2>
+      <div class="summary-container">
+        <div class="summary-box">
+          <i data-lucide="package" class="summary-icon"></i>
+          <div class="summary-label">Total Aset</div>
+          <div class="summary-value" id="totalAset">0</div>
+        </div>
+        <div class="summary-box">
+          <i data-lucide="check-circle" class="summary-icon"></i>
+          <div class="summary-label">Tersedia</div>
+          <div class="summary-value" id="asetTersedia">0</div>
+        </div>
+        <div class="summary-box">
+          <i data-lucide="archive" class="summary-icon"></i>
+          <div class="summary-label">Dipinjam</div>
+          <div class="summary-value" id="asetDipinjam">0</div>
+        </div>
+        <div class="summary-box">
+          <i data-lucide="alert-triangle" class="summary-icon"></i>
+          <div class="summary-label">Rusak</div>
+          <div class="summary-value" id="asetRusak">0</div>
+        </div>   
+           <!-- Tambahkan Summary Box untuk Aset Hilang -->
+           <div class="summary-box">
+            <i data-lucide="trash" class="summary-icon"></i>
+            <div class="summary-label">Aset Hilang</div>
+            <div class="summary-value" id="asetHilang">0</div>
+        </div>
+        <div class="summary-box">
+            <i data-lucide="calendar" class="summary-icon"></i>
+            <div class="summary-label">Peminjaman Bulan ini</div>
+            <div class="summary-value" id="jumlahPeminjamanBulanIni">0</div>
+        </div>
+    </div>
+   
+
+        <!-- Chart Container -->
+        <div class="chart-container">
+            <canvas id="chartPeminjaman"></canvas>
+            <canvas id="chartStatusAset"></canvas>
+        </div>
+        </div>
+        </div>
+
+        <h2>Daftar Peminjam Aktif</h2>
+        <!-- Tabel Peminjam Aktif -->
+        <div class="table-wrapper">
+        <div class="table-container">    
+        <table id="tabelPeminjamAktif">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Peminjam</th>
+                    <th>List Aset</th>
+                    <th>Tanggal Peminjaman</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    </div></div>
+
+<script>
+</script>
+
+    <div class="content">
+    <script src="login.js"></Script>
+
+    <script>
+    // Modal Login
+    function openLoginModal() {
+        document.getElementById("loginModal").style.display = "block";
+    }
+    
+    function closeLoginModal() {
+        document.getElementById("loginModal").style.display = "none";
+    }
+    
+    function checkAuth() {
+        if (!localStorage.getItem("isLoggedIn")) {
+            window.location.href = "user.html"; // Jika tidak login, kembali ke halaman user
+        }
+    }
+    
+    // Panggil checkAuth di index.html agar hanya admin yang bisa mengaksesnya
+    if (window.location.pathname.includes("index.html")) {
+        checkAuth();
+    }
+    
+    </script>
+     
+    <!-- Modal Login -->
+<div id="loginModal">
+    <div class="modal-content">
+      <h3>Login Admin</h3>
+
+      <div class="input-group">
+        <input type="text" id="username" placeholder="Username" required>
+        <i data-lucide="user" class="input-icon right"></i>
+      </div>
+      
+      <div class="input-group">
+        <input type="password" id="password" placeholder="Password" required>
+        <i data-lucide="lock" class="input-icon right"></i>
+      </div>      
+      
+      <button onclick="login()">Login</button>
+      <button onclick="closeLoginModal()">Batal</button>
+    </div>
+  </div>
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="dashboard.js"></script>
+    <footer>
+        <p>&copy; 2025 Aset Management System | dmzsndprt</p>
+        <p>Versi 1.0.0</p>
+    </footer>
+    </body></html>
+
+

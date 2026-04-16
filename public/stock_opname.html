@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Asset Management System</title>
+        <link rel="icon" href="icon.png" type="image/x-icon">
+        <link rel="stylesheet" href="styles.css">
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <link rel="stylesheet" href="/vendor/sweetalert2.min.css">
+    </head>
+<body>
+    <div class="header">
+        <a href="index.html">
+          <img src="logo.png" alt="Logo Aset Management System" class="logo">
+        </a>
+        <div class="search-container">
+          <div class="nav-buttons header-icons">
+            <button onclick="window.location.href='history_so.html'" title="History Stock Opname">
+              <i data-lucide="file-clock"></i>
+              <span>History SO</span>
+            </button>
+            <input type="text" id="searchAset" placeholder="Cari aset..." onkeyup="searchAset()">
+            <button onclick="window.location.href='index.html'" title="Home">
+              <i data-lucide="home"></i>
+              <span>Home</span>
+            </button>
+            <button id="logoutBtn" title="Logout">
+              <i data-lucide="log-out"></i>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <script>
+        lucide.createIcons();
+      </script>
+    <div class="content">
+    <h2>Daftar Aset/Inventaris HCD</h2>
+    <div class="filter-download-container">
+        <div class="filter">
+        <label>
+        Filter Aset
+        </label>
+        <select id="filterKategori">
+        <option value="">-Filter by Kategori-</option>
+        </select>
+        <select id="filterStatus">
+        <option value="">- Filter by Status -</option>
+        </select>  
+        <button id="resetOpnameBtn" style="margin-bottom: 10px;">🔄 Reset Stock Opname</button>
+    </div>
+    <div class="table-wrapper">
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Kategori</th>
+                    <th>Kode Aset</th>
+                    <th>Nama Aset</th>
+                    <th>Pemegang</th>
+                    <th>Tanggal PInjam</th>
+                    <th>Status Awal</th>
+                    <th>Status Akhir</th>
+                    <th>Keterangan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="asetTable"></tbody>
+        </table></div></div></div></div>  
+<script>
+    //cek Login 
+document.addEventListener("DOMContentLoaded", function () {
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+        alert("Anda harus login terlebih dahulu!");
+        window.location.href = "dashboard.html"; // Redirect ke halaman guest
+    }
+});
+//Cek Logout
+document.getElementById("logoutBtn").addEventListener("click", function () {
+    localStorage.removeItem("isLoggedIn"); // Hapus status login
+    window.location.href = "dashboard.html"; // Kembali ke halaman awal
+});</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+
+<!-- SweetAlert2 dulu -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Baru ini -->
+<script src="stock_opname.js"></script>
+
+    <footer>
+    <p>&copy; 2025 Aset Management System | dmzsndprt</p>
+    <p>Versi 1.0.0</p>
+</footer>
+</body>
+</html>

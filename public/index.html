@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Asset Management System</title>
+        <link rel="icon" href="icon.png" type="image/x-icon">
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="styles2.css">
+        <link rel="stylesheet" href="/vendor/sweetalert2.min.css">
+        <script src="https://unpkg.com/lucide@latest"></script>
+    </head>
+    <style>
+      /* Mengatur ukuran font untuk title dan content di SweetAlert */
+/* SweetAlert Custom Style */
+.swal-popup {
+    font-size: 16px;
+    text-align: center;
+}
+
+.swal-title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.swal-text {
+    font-size: 14px;
+    padding: 15px;
+    color: #333; /* Atur warna teks */
+    line-height: 1.5; /* Atur jarak antar baris */
+}
+
+.btn-confirm-custom {
+    background-color: #007bff !important; /* Biru*/
+    color: white !important;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn-cancel-custom {
+    background-color: #dc3545 !important; /* merah */
+    color: white !important;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+</style>
+<body>
+    <div class="header">
+    <a href="index.html">
+    <img src="logo.png" alt="Logo Aset Management System" class="logo"></a>
+    <div class="search-container">
+    <div class="nav-buttons">
+        <div class="header-icons">
+            <button id="btnTambahAset" title="Tambah Aset"><i data-lucide="plus-circle"></i></button>
+            <button onclick="window.location.href='stock_opname.html'" title="Stock Opname"><i data-lucide="clipboard-list"></i></button>
+            <button onclick="window.location.href='peminjaman.html'" title="Pinjam Aset"><i data-lucide="archive"></i></button>
+            <button onclick="window.location.href='history.html'" title="History"><i data-lucide="history"></i></button>
+            <button onclick="window.location.href='galeri.html'" title="Galeri"><i data-lucide="image"></i></button>
+            <input type="text" id="search" placeholder="Cari aset...">
+            <button id="logoutBtn" title="Logout"><i data-lucide="log-out"></i></button>
+          </div></div>
+    </div></div></div>
+
+   <!-- Summary BOX -->
+    <div class="content">
+    <h2>Daftar Aset/Inventaris HCD</h2>
+    <div class="summary-container">
+      <div class="summary-box">
+        <i data-lucide="package" class="summary-icon"></i>
+        <div class="summary-label">Total Aset</div>
+        <div class="summary-value" id="totalAset">0</div>
+      </div>
+      <div class="summary-box">
+        <i data-lucide="check-circle" class="summary-icon"></i>
+        <div class="summary-label">Tersedia</div>
+        <div class="summary-value" id="asetTersedia">0</div>
+      </div>
+      <div class="summary-box">
+        <i data-lucide="archive" class="summary-icon"></i>
+        <div class="summary-label">Dipinjam</div>
+        <div class="summary-value" id="asetDipinjam">0</div>
+      </div>
+      <div class="summary-box">
+        <i data-lucide="alert-triangle" class="summary-icon"></i>
+        <div class="summary-label">Rusak</div>
+        <div class="summary-value" id="asetRusak">0</div>
+      </div>   
+         <!-- Tambahkan Summary Box untuk Aset Hilang -->
+         <div class="summary-box">
+          <i data-lucide="trash" class="summary-icon"></i>
+          <div class="summary-label">Aset Hilang</div>
+          <div class="summary-value" id="asetHilang">0</div>
+      </div>
+      <div class="summary-box">
+          <i data-lucide="calendar" class="summary-icon"></i>
+          <div class="summary-label">Peminjaman</div>
+          <div class="summary-value" id="jumlahPeminjamanBulanIni">0</div>
+      </div>
+  </div>
+  
+    <div class="filter-download-container">
+        <div class="filter">
+        <label>
+        Filter Aset
+        </label>
+        <select id="filterKategori">
+        <option value="">-Filter by Kategori-</option>
+        </select>
+        <select id="filterStatus">
+        <option value="">- Filter by Status -</option>
+        </select>  
+    </div>
+    <div class="table-wrapper">
+    <div class="table-container">   
+    <div class="tabel-index">      
+    <table>
+        <thead>
+            <tr>
+              <th>No</th>
+              <th>ID Transaksi</th>
+              <th>Kategori</th>
+              <th>Nama Aset</th>
+              <th>Kode Aset</th>
+              <th>Pemegang</th>
+              <th>Status</th>
+              <th>Keterangan</th>
+              <th>Nama Event</th>
+              <th>Tanggal Pinjam</th>
+              <th>Tanda Tangan</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+        <tbody id="asetList"></tbody>
+    </table>
+</div></div></div></div></div>
+
+<!-- Modal -->
+<div id="modalAset" class="modal fade-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5);">
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; border-radius: 10px; box-shadow: 0px 0px 10px rgba(0,0,0,0.3);">
+        <h4>Form Tambah Aset</h4>
+
+        <!-- Form Manual -->
+        <form id="asetForm">
+            <input type="text" id="nama" placeholder="Nama Barang" required>
+            <input type="text" id="kode" placeholder="Kode Barang" required>
+            <input type="text" id="keterangan" placeholder="Kategori">
+            <button type="submit" class="modal-button submit" >Tambah Aset</button>
+        </form>
+
+        <hr>
+
+        <!-- Form Upload Bulk -->
+        <h4>Bulk Upload</h4>
+        <form id="uploadForm">
+            <input type="file" id="fileInput" accept=".xlsx">
+            <span class="bulk-note">*Upload template file Excel</span>
+            <div class="modal-footer">
+            <button type="submit" class="modal-button submit">Upload</button>
+            <button type="button" class="modal-button cancel" onclick="closeModal()">Batal</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!---------------------------------------------------------------------------------->
+<!-- Modal Form untuk Tanda Tangan -->
+<div id="modalSignature" class="signature-modal">
+  <div class="signature-modal-content">
+    <h3 style="margin-bottom: 15px;">Aset yang Dipinjam - Status</h3>
+    <div id="asetaja" style="margin-bottom: 20px;"></div>
+
+    <!-- Input Nama di Dalam Placeholder -->
+    <div class="form-nama-wrapper" style="display: flex; gap: 20px; margin-bottom: 20px;">
+      <input type="text" id="namaPengembali" name="namaPengembali" required placeholder="Inisal Peminjam" 
+        style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 6px;" />
+      <input type="text" id="namaPIC" name="namaPIC" required placeholder="Inisial PIC" 
+        style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 6px;" />
+    </div>
+
+    <!-- Kotak tanda tangan sejajar -->
+    <div class="signature-container" style="display: flex; gap: 20px; justify-content: space-between; margin-bottom: 20px;">
+      <div class="signature-box" style="flex: 1;">
+        <h4 style="margin-bottom: 10px;">Tanda Tangan Peminjam</h4>
+        <canvas id="signaturePadReturnPeminjam" class="signature-pad" style="border: 1px solid #ccc; border-radius: 6px; width: 100%; height: 150px;"></canvas>
+      </div>
+      <div class="signature-box" style="flex: 1;">
+        <h4 style="margin-bottom: 10px;">Tanda Tangan PIC</h4>
+        <canvas id="signaturePadReturnPIC" class="signature-pad" style="border: 1px solid #ccc; border-radius: 6px; width: 100%; height: 150px;"></canvas>
+      </div>
+    </div>
+
+    <!-- Footer tombol -->
+    <div class="signature-modal-footer" style="text-align: center;">
+      <button onclick="clearSignature()">Reset Tanda Tangan</button>
+      <button onclick="confirmReturn()">Konfirmasi Pengembalian</button>
+      <button onclick="closeModal()">Batal</button>
+    </div>  
+  </div>
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+<script src="script.js"></script>
+<script src="/vendor/sweetalert2.js"></script>
+<footer>
+    <p>&copy; 2025 Aset Management System | dmzsndprt</p>
+    <p>Versi 1.0.0</p>
+</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Asset Management System</title>
+        <link rel="icon" href="icon.png" type="image/x-icon">
+        <link rel="stylesheet" href="styles.css">
+        <script src="https://unpkg.com/lucide@latest"></script>
+    </head>
+</head>
+<body>
+  <div class="header">
+    <a href="index.html">
+      <img src="logo.png" alt="Logo Aset Management System" class="logo">
+    </a>
+    <div class="search-container">
+      <div class="nav-buttons header-icons">
+        <button onclick="window.location.href='stock_opname.html'" title="Stock Opname">
+          <i data-lucide="clipboard-list"></i>
+          <span>Stock Opname</span>
+        </button>
+        <button onclick="window.location.href='peminjaman.html'" title="Pinjam Aset">
+          <i data-lucide="archive"></i>
+          <span>Pinjam Aset</span>
+        </button>
+        <button onclick="window.location.href='history.html'" title="History">
+          <i data-lucide="history"></i>
+          <span>History</span>
+        </button>
+        <input type="text" id="search" placeholder="Cari aset...">
+        <button id="logoutBtn" title="Logout">
+          <i data-lucide="log-out"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+  </div>  
+        <script>
+        lucide.createIcons();
+        </script>
+  <div class="content">
+    <h2>Gallery</h2>
+    <div class="filter-download-container">
+    <div class="filter">
+    <select id="filterKategori">
+    <option value="">-Filter by Kategori-</option>
+    </select>
+        <label class="bulk-upload-label">
+          <img class="bulk-upload-icon" src="https://cdn-icons-png.flaticon.com/512/1828/1828926.png" alt="Upload">
+          Bulk Upload Foto
+          <input type="file" accept="image/*" multiple onchange="uploadBanyakFoto(event)">
+        </label>
+        <span class="bulk-note">* Rename foto/gambar sesuai dengan kode aset contoh : PPL-01.png</span>
+    </div> 
+    <div class="table-wrapper">
+    <div class="table-container"> 
+    <table class="table-galeri">
+    <table width="100%">
+      <thead>
+        <tr>
+        <th>No</th>
+          <th>Kategori</th>
+          <th>Nama</th>
+          <th>Kode</th>
+          <th>Foto</th>
+          <th>Status</th>
+          <th>Upload / Ganti Foto</th>
+        </tr>
+      </thead>
+      <tbody id="galeriTableBody">
+        <!-- Isi dari JavaScript -->
+      </tbody>
+    </table>
+  </div></div></div></div>
+  <script>
+    //cek Login 
+    document.addEventListener("DOMContentLoaded", function () {
+        if (localStorage.getItem("isLoggedIn") !== "true") {
+            alert("Anda harus login terlebih dahulu!");
+            window.location.href = "dashboard.html"; // Redirect ke halaman guest
+        }
+    });
+    //Cek Logout
+    document.getElementById("logoutBtn").addEventListener("click", function () {
+        localStorage.removeItem("isLoggedIn"); // Hapus status login
+        window.location.href = "dashboard.html"; // Kembali ke halaman awal
+    });</script>
+<script>
+    let debounceTimeout;
+  
+    document.getElementById("search").addEventListener("input", function () {
+      clearTimeout(debounceTimeout);
+      debounceTimeout = setTimeout(() => {
+        cariAset();
+      }, 300);
+    });
+  
+    function cariAset() {
+      let input = document.getElementById("search").value.toLowerCase();
+      let rows = document.querySelectorAll("#galeriTableBody tr");
+  
+      rows.forEach(row => {
+        let rowText = Array.from(row.cells).map(cell => cell.innerText.toLowerCase()).join(" ");
+        row.style.display = rowText.includes(input) ? "" : "none";
+      });
+    }
+  </script>
+  <script src="galeri_frontend.js"></script>
+  <footer>
+    <p>&copy; 2025 Aset Management System | dmzsndprt</p>
+    <p>Versi 1.0.0</p>
+</footer>
+</body>
+</html>
